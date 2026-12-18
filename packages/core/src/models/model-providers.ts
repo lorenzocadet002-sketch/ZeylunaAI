@@ -96,6 +96,9 @@ export const MAIN_MODEL_PROVIDER_OPTIONS: ReadonlyArray<{
   /** Explicit API label when shown beside a subscription option for the same vendor. */
   apiLabel?: string;
 }> = [
+  // Local-first: a model server on the user's own machine (Ollama, LM Studio, llama.cpp, MLX),
+  // no account or network egress required, leads every other option.
+  { provider: "local", apiLabel: "Local model (Ollama, LM Studio, ...)" },
   { provider: "openai-codex" },
   { provider: "anthropic", auth: "sign-in" },
   { provider: "openai", apiLabel: "OpenAI API" },
